@@ -62,6 +62,17 @@ body {
   line-height: 1.55;
   color: var(--muted);
 }
+.bio::after {
+  content: "";
+  display: inline-block;
+  width: 0.5em;
+  height: 1.05em;
+  margin-left: 2px;
+  vertical-align: -0.15em;
+  background: currentColor;
+  animation: blink 1.05s steps(1, end) infinite;
+}
+@keyframes blink { 50% { opacity: 0; } }
 .links {
   display: flex;
   flex-wrap: wrap;
@@ -127,4 +138,5 @@ body {
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; }
+  .bio::after { animation: none; }
 }

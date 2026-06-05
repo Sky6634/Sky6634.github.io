@@ -24,4 +24,15 @@
     tick();
     setInterval(tick, 1000);
   }, 1000 - (Date.now() % 1000));
+
+  // Typewriter effect for the bio; the blinking cursor lives in CSS (.bio::after).
+  var bio = document.querySelector('.bio');
+  if (bio && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var text = bio.textContent, i = 0;
+    bio.textContent = ''; // start empty: cursor blinks alone, then each char appears behind it
+    setTimeout(function type() {
+      bio.textContent += text.charAt(i++);
+      if (i < text.length) setTimeout(type, 200);
+    }, 200);
+  }
 })();
